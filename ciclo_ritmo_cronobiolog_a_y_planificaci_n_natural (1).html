@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciclo &amp; Ritmo · Cronobiología y Autocoaching Cíclico</title>
+  <meta name="description" content="Planificación estratégica, calendario lunar-menstrual y autocoaching sincronizado con tus ritmos naturales." />
+
+  <!-- Metadatos PWA para instalación limpia en iOS y Android sin dependencias externas -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ciclo &amp; Ritmo" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FAF7F2" />
+
+  <!-- Icono de aplicación SVG inline (Favicon & Pantalla de Inicio) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324201C'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23FAF7F2' stroke-width='3'/%3E%3Cpath d='M32 14a18 18 0 0 0 0 36c5.5 0 10-8 10-18s-4.5-18-10-18z' fill='%23C2634A'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2324201C'/%3E%3Ccircle cx='90' cy='90' r='50' fill='none' stroke='%23FAF7F2' stroke-width='8'/%3E%3Cpath d='M90 40a50 50 0 0 0 0 100c15 0 28-22 28-50s-13-50-28-50z' fill='%23C2634A'/%3E%3C/svg%3E" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALETA EDITORIAL DE CRONOBIOLOGÍA
+       ========================================================================== */
+    :root {
+      --bg-alabaster: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EEE6;
+      --border-sand: #E6DFD3;
+      --border-strong: #CFC4B2;
+
+      --text-charcoal: #24201C;
+      --text-secondary: #5C544B;
+      --text-muted: #847A6E;
+
+      /* Estaciones Energéticas */
+      --winter-accent: #C2634A;   /* Terracota - Menstrual / Luna Nueva */
+      --winter-bg: #FDF2EF;
+      --winter-border: #F3CFC6;
+
+      --spring-accent: #4E7A60;   /* Salvia - Folicular / Luna Creciente */
+      --spring-bg: #EFF6F2;
+      --spring-border: #C7E0D1;
+
+      --summer-accent: #C48828;   /* Ocre Dorado - Ovulatoria / Luna Llena */
+      --summer-bg: #FDF7EC;
+      --summer-border: #F1DCAD;
+
+      --autumn-accent: #51687A;   /* Pizarra - Lútea / Luna Menguante */
+      --autumn-bg: #F0F4F7;
+      --autumn-border: #C9D6E0;
+
+      /* Destacado de Momento Ideal */
+      --ideal-accent: #2E6F5E;
+      --ideal-bg: #E6F4EF;
+      --ideal-ring: #2E6F5E;
+
+      --shadow-sm: 0 2px 8px rgba(36, 32, 28, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(36, 32, 28, 0.06), 0 2px 6px -1px rgba(36, 32, 28, 0.03);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--text-charcoal);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT PRINCIPAL Y CABECERA
+       ========================================================================== */
+    .app-header {
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-sand);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--text-charcoal);
+      color: var(--bg-alabaster);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 2px 0 0 0;
+    }
+
+    .btn-today {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-sand);
+      background-color: var(--bg-surface);
+      color: var(--text-charcoal);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-today:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-today:active {
+      transform: scale(0.97);
+    }
+
+    .main-content {
+      padding-top: 20px;
+      padding-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ==========================================================================
+       3. BARRA DE CONFIGURACIÓN DUAL (MENSTRUAL + LUNA VS. SOLO RITMO LUNAR)
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .config-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 920px) {
+      .config-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .mode-switch-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-sand);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-charcoal);
+      box-shadow: 0 2px 6px rgba(36, 32, 28, 0.08);
+    }
+
+    .menstrual-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .menstrual-inputs.hidden {
+      display: none;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-input {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-sand);
+      background-color: var(--bg-alabaster);
+      color: var(--text-charcoal);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+
+    .control-input:focus {
+      outline: none;
+      border-color: var(--text-charcoal);
+      background-color: var(--bg-surface);
+    }
+
+    .lunar-mode-note {
+      display: none;
+      background-color: var(--bg-alabaster);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    .lunar-mode-note.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. BUSCADOR ESTRATÉGICO "MOMENTO IDEAL"
+       ========================================================================== */
+    .planner-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .planner-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--winter-accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-charcoal);
+    }
+
+    .activity-select-wrap {
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .activity-select-wrap {
+        width: 360px;
+      }
+    }
+
+    .activity-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-alabaster);
+      color: var(--text-charcoal);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .activity-select:focus {
+      outline: none;
+      border-color: var(--text-charcoal);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .activity-pill {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-sand);
+      background-color: var(--bg-alabaster);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .activity-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-charcoal);
+    }
+
+    .activity-pill.active {
+      background-color: var(--text-charcoal);
+      color: var(--bg-surface);
+      border-color: var(--text-charcoal);
+      font-weight: 600;
+    }
+
+    .planner-result-banner {
+      background-color: var(--bg-alabaster);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .planner-result-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .planner-reason {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 560px;
+    }
+
+    .upcoming-dates-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .upcoming-chip {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ideal-accent);
+      background-color: var(--ideal-bg);
+      color: var(--ideal-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .upcoming-chip:hover {
+      background-color: #d6ede4;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       5. WORKSPACE PRINCIPAL: CALENDARIO DUAL + INSPECTOR DE AUTOCOACHING
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1.18fr 0.92fr;
+      }
+    }
+
+    /* Controles del Calendario */
+    .calendar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-sand);
+      background-color: var(--bg-alabaster);
+      color: var(--text-charcoal);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-arrow:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .month-label {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      min-width: 165px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .season-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background-color: var(--bg-alabaster);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-sand);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Rejilla 7 columnas Lunes a Domingo */
+    .weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .weekday-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .day-cell {
+      min-width: 0;
+      min-height: 66px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    @media (min-width: 640px) {
+      .day-cell {
+        min-height: 76px;
+        padding: 8px;
+      }
+    }
+
+    .day-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(36, 32, 28, 0.07);
+    }
+
+    .day-cell.empty {
+      background-color: rgba(243, 238, 230, 0.35);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Colores por estación en el calendario */
+    .day-cell.season-menstrual {
+      background-color: var(--winter-bg);
+      border-color: var(--winter-border);
+    }
+    .day-cell.season-follicular {
+      background-color: var(--spring-bg);
+      border-color: var(--spring-border);
+    }
+    .day-cell.season-ovulatory {
+      background-color: var(--summer-bg);
+      border-color: var(--summer-border);
+    }
+    .day-cell.season-luteal {
+      background-color: var(--autumn-bg);
+      border-color: var(--autumn-border);
+    }
+
+    /* Resaltado cuando coincide con la actividad del Momento Ideal */
+    .day-cell.ideal-match {
+      box-shadow: inset 0 0 0 2px var(--ideal-ring);
+    }
+
+    /* Anillo activo cuando está seleccionado */
+    .day-cell.selected {
+      outline: 2.5px solid var(--text-charcoal);
+      outline-offset: 1px;
+      z-index: 2;
+    }
+
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 2px;
+    }
+
+    .cell-num {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      line-height: 1;
+    }
+
+    .day-cell.is-today .cell-num {
+      background-color: var(--text-charcoal);
+      color: var(--bg-surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .cell-moon {
+      font-size: 0.88rem;
+      line-height: 1;
+    }
+
+    .cell-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .cell-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      background-color: rgba(255, 255, 255, 0.78);
+      padding: 2px 5px;
+      border-radius: 5px;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cell-ideal-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      background-color: var(--ideal-accent);
+      padding: 1px 5px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    /* ==========================================================================
+       6. PANEL INSPECTOR DEL DÍA & GUÍA DE AUTOCOACHING
+       ========================================================================== */
+    .inspector-header {
+      border-bottom: 1px solid var(--border-sand);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .inspector-date {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin: 4px 0 8px 0;
+      text-transform: capitalize;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-tag.season-menstrual { background: var(--winter-bg); color: var(--winter-accent); border: 1px solid var(--winter-border); }
+    .pill-tag.season-follicular { background: var(--spring-bg); color: var(--spring-accent); border: 1px solid var(--spring-border); }
+    .pill-tag.season-ovulatory { background: var(--summer-bg); color: var(--summer-accent); border: 1px solid var(--summer-border); }
+    .pill-tag.season-luteal { background: var(--autumn-bg); color: var(--autumn-accent); border: 1px solid var(--autumn-border); }
+
+    .pill-tag.moon-tag {
+      background-color: var(--bg-subtle);
+      color: var(--text-charcoal);
+      border: 1px solid var(--border-sand);
+    }
+
+    .pill-tag.archetype-tag {
+      background-color: var(--text-charcoal);
+      color: var(--bg-alabaster);
+    }
+
+    .archetype-box {
+      background-color: var(--bg-alabaster);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .archetype-box strong {
+      color: var(--text-charcoal);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .inspector-summary {
+      font-size: 0.92rem;
+      color: var(--text-charcoal);
+      margin: 0 0 16px 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-block {
+      background-color: var(--bg-alabaster);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .detail-block-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-charcoal);
+      margin: 0 0 6px 0;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 4px;
+    }
+
+    .detail-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .avoid-callout {
+      background-color: #FDF3F0;
+      border-left: 3.5px solid var(--winter-accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-charcoal);
+    }
+
+    .coaching-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .coaching-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .coaching-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-charcoal);
+    }
+
+    .role-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-charcoal);
+    }
+
+    .coaching-questions {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-charcoal);
+    }
+
+    .coaching-questions li {
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       7. PIE DE PÁGINA
+       ========================================================================== */
+    .app-footer {
+      border-top: 1px solid var(--border-sand);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a9 9 0 0 0 0 18c2.8 0 5-4 5-9s-2.2-9-5-9z" fill="#C2634A" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Ciclo &amp; Ritmo</h1>
+          <p class="brand-subtitle">Cronobiología, calendario lunar y autocoaching estratégico</p>
+        </div>
+      </div>
+
+      <button type="button" id="todayBtn" class="btn-today" title="Volver al día de hoy">
+        <span>●</span> Hoy
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- 1. BARRA DE CONFIGURACIÓN DUAL -->
+    <section class="card config-bar" aria-label="Configuración de ritmo personal">
+      <div class="mode-switch-wrapper">
+        <span class="field-label">Modalidad de Sincronización</span>
+        <div class="segmented-control" role="radiogroup" aria-label="Selecciona tu modo de seguimiento">
+          <button type="button" id="modeMenstrualBtn" class="mode-btn active" role="radio" aria-checked="true">
+            <span>🩸🌕</span> Modo Ciclo Menstrual + Luna
+          </button>
+          <button type="button" id="modeLunarBtn" class="mode-btn" role="radio" aria-checked="false">
+            <span>🌗✨</span> Modo Solo Ritmo Lunar
+          </button>
+        </div>
+      </div>
+
+      <!-- Entradas visibles solo en Modo Ciclo Menstrual + Luna -->
+      <div id="menstrualInputsGroup" class="menstrual-inputs">
+        <div class="input-group">
+          <label for="lmpDateInput" class="field-label">Fecha de Última Regla (FUR)</label>
+          <input type="date" id="lmpDateInput" class="control-input" />
+        </div>
+        <div class="input-group">
+          <label for="cycleLengthInput" class="field-label">Duración media (21–40 días)</label>
+          <input type="number" id="cycleLengthInput" class="control-input" min="21" max="40" value="28" style="width: 130px;" />
+        </div>
+      </div>
+
+      <!-- Nota informativa visible en Modo Solo Ritmo Lunar -->
+      <div id="lunarOnlyNote" class="lunar-mode-note">
+        <strong>Sincronización circalunar activa:</strong> Ideal si no tienes ciclo menstrual (menopausia, perimenopausia, embarazo, posparto, amenorrea o anticonceptivos hormonales). Tus 4 estaciones energéticas se alinean directamente con el ciclo lunar astronómico de 29,5 días.
+      </div>
+    </section>
+
+    <!-- 2. BUSCADOR ESTRATÉGICO "MOMENTO IDEAL" -->
+    <section class="card" aria-labelledby="plannerTitle">
+      <div class="planner-header">
+        <div>
+          <span class="section-eyebrow">Planificación Consciente</span>
+          <h2 id="plannerTitle" class="section-title">Buscador de Momento Ideal</h2>
+        </div>
+        <div class="activity-select-wrap">
+          <label for="activitySelect" class="field-label" style="display:block; margin-bottom:4px;">Elige una actividad o intención</label>
+          <select id="activitySelect" class="activity-select"></select>
+        </div>
+      </div>
+
+      <!-- Píldoras rápidas de selección -->
+      <div id="activityPills" class="pill-row" role="group" aria-label="Filtros rápidos de actividad"></div>
+
+      <!-- Resultado dinámico y próximas 3 fechas óptimas -->
+      <div id="plannerResultBox" class="planner-result-banner" style="display: none;">
+        <p id="plannerReasonText" class="planner-reason"></p>
+        <div class="upcoming-dates-group" id="upcomingDatesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. WORKSPACE PRINCIPAL: CALENDARIO DUAL + INSPECTOR DE DÍA -->
+    <div class="workspace-grid">
+
+      <!-- COLUMNA IZQUIERDA: CALENDARIO INTERACTIVO -->
+      <section class="card" aria-labelledby="calendarHeading">
+        <div class="calendar-top">
+          <div>
+            <span class="section-eyebrow" id="calendarEyebrow">Mapa Mensual</span>
+            <h2 id="calendarHeading" class="section-title">Calendario Dual</h2>
+          </div>
+
+          <div class="month-nav">
+            <button type="button" id="prevMonthBtn" class="nav-arrow" aria-label="Mes anterior">‹</button>
+            <h3 id="monthYearLabel" class="month-label">Noviembre 2026</h3>
+            <button type="button" id="nextMonthBtn" class="nav-arrow" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+
+        <!-- Leyenda de las 4 Estaciones -->
+        <div class="season-legend" id="seasonLegend">
+          <span class="legend-item"><span class="legend-dot" style="background: var(--winter-accent);"></span>Invierno</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--spring-accent);"></span>Primavera</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--summer-accent);"></span>Verano</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--autumn-accent);"></span>Otoño</span>
+          <span class="legend-item" id="idealLegendItem" style="display:none; color: var(--ideal-accent); font-weight:700;">
+            <span class="legend-dot" style="background: var(--ideal-accent);"></span>★ Momento Ideal
+          </span>
+        </div>
+
+        <!-- Cabecera Lunes a Domingo -->
+        <div class="weekdays-row" aria-hidden="true">
+          <div class="weekday-name">Lun</div>
+          <div class="weekday-name">Mar</div>
+          <div class="weekday-name">Mié</div>
+          <div class="weekday-name">Jue</div>
+          <div class="weekday-name">Vie</div>
+          <div class="weekday-name">Sáb</div>
+          <div class="weekday-name">Dom</div>
+        </div>
+
+        <!-- Rejilla de Días -->
+        <div id="calendarDaysGrid" class="days-grid" role="grid" aria-label="Días del mes"></div>
+      </section>
+
+      <!-- COLUMNA DERECHA: INSPECTOR DEL DÍA SELECCIONADO & AUTOCOACHING -->
+      <aside class="card" aria-live="polite" aria-labelledby="inspectorDateTitle">
+        <div class="inspector-header">
+          <span class="section-eyebrow">Diagnóstico &amp; Brújula del Día</span>
+          <h2 id="inspectorDateTitle" class="inspector-date">Lunes, 30 de noviembre de 2026</h2>
+
+          <div class="badges-row" id="inspectorBadgesRow"></div>
+        </div>
+
+        <!-- Diagnóstico de Arquetipo Lunar (Solo en Modo Menstrual + Luna) -->
+        <div id="archetypeBox" class="archetype-box"></div>
+
+        <!-- Resumen Fisiológico / Cronobiológico -->
+        <p id="inspectorSummary" class="inspector-summary"></p>
+
+        <!-- Actividades Ideales y Movimiento Físico -->
+        <div class="detail-grid">
+          <div class="detail-block">
+            <h3 class="detail-block-title">✨ Momento Ideal Para</h3>
+            <ul id="inspectorIdealList" class="detail-list"></ul>
+          </div>
+
+          <div class="detail-block">
+            <h3 class="detail-block-title">🌿 Movimiento Físico Recomendado</h3>
+            <p id="inspectorMovement" class="detail-text"></p>
+          </div>
+        </div>
+
+        <!-- Qué Evitar -->
+        <div class="avoid-callout">
+          <strong>Qué evitar hoy:</strong> <span id="inspectorAvoid"></span>
+        </div>
+
+        <!-- Guía de Autocoaching (3 Preguntas Estratégicas) -->
+        <div class="coaching-card">
+          <div class="coaching-header">
+            <h3 class="coaching-title">Autocoaching de Autenticidad</h3>
+            <span id="inspectorCoachRole" class="role-badge">Rol: La Estratega</span>
+          </div>
+          <ol id="inspectorQuestionsList" class="coaching-questions"></ol>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      Ciclo &amp; Ritmo · Herramienta de cronobiología y planificación personal. No sustituye asesoramiento médico profesional.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. CONSTANTES ASTRONÓMICAS Y BASE DE CONOCIMIENTO DE LAS 4 ESTACIONES
+         ======================================================================== */
+      const STORAGE_KEY = 'ciclo_ritmo_settings_v1';
+      const SYNODIC_MONTH = 29.530588853;
+      const REF_NEW_MOON_UTC = Date.UTC(2000, 0, 6, 18, 14, 0);
+
+      const SEASONS = {
+        menstrual: {
+          key: 'menstrual',
+          cssClass: 'season-menstrual',
+          menstrualName: 'Fase Menstrual',
+          lunarSeasonName: 'Luna Nueva · Introspección',
+          seasonLabel: 'Invierno Interior',
+          coachRole: 'La Visionaria y Auditora',
+          menstrualSummary:
+            'Niveles mínimos de estrógeno y progesterona. El cuerpo invierte energía en la renovación interna y aumenta la comunicación interhemisférica cerebral, potenciando la intuición y la síntesis.',
+          lunarSummary:
+            'En el ritmo circalunar, la Luna Nueva marca el invierno del mes: mínima luminosidad nocturna y un entorno propicio para bajar el ruido externo, descansar y reevaluar tu dirección.',
+          idealActivities: [
+            'Descanso profundo, sueño reparador y pausa de agenda social.',
+            'Evaluación y balance honesto del mes anterior: qué funcionó y qué drenó tu energía.',
+            'Definir intenciones globales y soltar compromisos que no nacen de tu autenticidad.'
+          ],
+          avoid: 'Sobreexigencia física de alto impacto, agendas saturadas o tomar decisiones impulsivas bajo agotamiento.',
+          movement: 'Caminatas lentas al aire libre, estiramientos suaves, movilidad articular o yoga restaurativo.',
+          questions: [
+            '¿Qué de lo que hice este último mes me drenó energía y lo sostuve solo por compromiso o miedo?',
+            'Si nadie me estuviera mirando ni juzgando, ¿qué decisión tomaría hoy respecto a mis prioridades?',
+            '¿Qué necesito soltar o dejar morir este ciclo para hacer espacio a mi versión más auténtica?'
+          ]
+        },
+        follicular: {
+          key: 'follicular',
+          cssClass: 'season-follicular',
+          menstrualName: 'Fase Folicular',
+          lunarSeasonName: 'Luna Creciente · Expansión',
+          seasonLabel: 'Primavera Interior',
+          coachRole: 'La Estratega y Arquitecta',
+          menstrualSummary:
+            'Aumento sostenido de estrógenos y dopamina. Vuelven la claridad mental, la curiosidad, la neuroplasticidad y la resistencia física ascendente.',
+          lunarSummary:
+            'La fase creciente simboliza la primavera del ciclo mensual: la luz aumenta cada noche, impulsando de forma natural el arranque de proyectos, el estudio y la apertura a nuevas ideas.',
+          idealActivities: [
+            'Planificar el mes, diseñar hojas de ruta y estructurar proyectos nuevos.',
+            'Lluvia de ideas creativa y resolución de problemas complejos.',
+            'Estudiar, investigar o iniciar un nuevo hábito aprovechando la baja resistencia al cambio.'
+          ],
+          avoid: 'Estancarte en tareas puramente mecánicas o posponer el arranque de iniciativas importantes.',
+          movement: 'Energía ascendente: cardio moderado, ciclismo, natación, baile o retomar rutinas progresivas de fuerza.',
+          questions: [
+            'De las ideas que surgieron en mi descanso, ¿cuál me genera mayor entusiasmo real y curiosidad?',
+            '¿Qué habilidad nueva necesito aprender o qué recurso me falta para dar el siguiente paso?',
+            '¿Cómo puedo bloquear espacio en mi calendario para mis prioridades antes que las urgencias ajenas?'
+          ]
+        },
+        ovulatory: {
+          key: 'ovulatory',
+          cssClass: 'season-ovulatory',
+          menstrualName: 'Fase Ovulatoria',
+          lunarSeasonName: 'Luna Llena · Visibilidad',
+          seasonLabel: 'Verano Interior',
+          coachRole: 'La Embajadora y Líder',
+          menstrualSummary:
+            'Pico máximo de estrógenos y repunte de testosterona. Se potencian los centros cerebrales del lenguaje, la empatía, la seguridad personal y la fuerza física máxima.',
+          lunarSummary:
+            'La Luna Llena representa el verano del mes: máxima luminosidad y proyección hacia el exterior, ideal para comunicar con claridad, liderar acuerdos y hacer visibles tus proyectos.',
+          idealActivities: [
+            'Negociar, vender, pedir un aumento o presentar propuestas clave.',
+            'Hablar en público, grabar contenido, hacer networking y entrevistas.',
+            'Colaborar en equipo y mantener conversaciones relevantes que requieran carisma y empatía.'
+          ],
+          avoid: 'Aislarte trabajando en solitario todo el día o hacerte pequeña por comodidad cuando toca liderar.',
+          movement: 'Máximo rendimiento físico: entrenamiento de alta intensidad (HIIT), levantamiento de fuerza máxima o deportes grupales.',
+          questions: [
+            '¿Qué mensaje, propuesta o verdad mía necesita ser expresada en voz alta esta semana?',
+            '¿Con qué personas clave necesito aliarme, pedir apoyo o tener esa conversación pendiente?',
+            '¿Dónde me estoy haciendo pequeña por comodidad y cómo puedo liderar con mayor presencia hoy?'
+          ]
+        },
+        luteal: {
+          key: 'luteal',
+          cssClass: 'season-luteal',
+          menstrualName: 'Fase Lútea',
+          lunarSeasonName: 'Luna Menguante · Depuración',
+          seasonLabel: 'Otoño Interior',
+          coachRole: 'La Editora y Guardiana de Límites',
+          menstrualSummary:
+            'Predominio de progesterona (enfoque sostenido y calma) seguido de su descenso final, que agudiza el ojo crítico y elimina el filtro de complacencia.',
+          lunarSummary:
+            'La fase menguante corresponde al otoño del ritmo mensual: la luz disminuye progresivamente, favoreciendo la revisión minuciosa, el cierre de pendientes y el establecimiento de límites claros.',
+          idealActivities: [
+            'Cerrar pendientes, revisar detalles, editar textos y organizar finanzas o contabilidad.',
+            'Ordenar el espacio físico y depurar listas de tareas antes del próximo ciclo.',
+            'Detectar fricciones, tener conversaciones difíciles y poner límites saludables.'
+          ],
+          avoid: 'Saturarte con nuevos compromisos sociales de última hora o ignorar tus señales de cansancio.',
+          movement: 'Fuerza moderada controlada, pilates o movilidad, bajando la intensidad los últimos días del ciclo.',
+          questions: [
+            '¿Qué proyectos abiertos necesito cerrar definitivamente antes de que termine este ciclo?',
+            '¿Qué límite personal he permitido que crucen este mes y cómo voy a comunicarlo con firmeza?',
+            '¿Qué sobra en mi agenda, en mi espacio o en mis hábitos que me genera fricción diaria?'
+          ]
+        }
+      };
+
+      const ARCHETYPES = {
+        blanca: {
+          name: 'Ciclo de Luna Blanca',
+          summary: 'Menstruación cerca de Luna Nueva / Ovulación en Luna Llena: sincronización clásica de expansión externa, visibilidad y proyección social.'
+        },
+        roja: {
+          name: 'Ciclo de Luna Roja',
+          summary: 'Menstruación cerca de Luna Llena / Ovulación en Luna Nueva: canalización creativa interna, liderazgo intuitivo y transformación profunda.'
+        },
+        creciente: {
+          name: 'Ciclo de Luna Creciente',
+          summary: 'Menstruación en fase creciente: impulso de renovación, arranque de nuevos proyectos y claridad ascendente desde el inicio del mes.'
+        },
+        menguante: {
+          name: 'Ciclo de Luna Menguante',
+          summary: 'Menstruación en fase menguante: cierre acelerado, liberación de cargas y depuración emocional profunda.'
+        }
+      };
+
+      const ACTIVITIES = [
+        {
+          id: 'all',
+          label: 'Todas las fases (vista general)',
+          shortLabel: 'Vista general',
+          phases: [],
+          reason: ''
+        },
+        {
+          id: 'negotiate',
+          label: 'Negociar, vender o pedir un aumento',
+          shortLabel: 'Negociar / Vender',
+          phases: ['ovulatory'],
+          reason: 'El pico de estrógenos y testosterona (o la máxima luminosidad de Luna Llena) maximiza tu fluidez verbal, seguridad y capacidad de persuasión.'
+        },
+        {
+          id: 'public',
+          label: 'Hablar en público, grabar o hacer networking',
+          shortLabel: 'Hablar en público / Networking',
+          phases: ['ovulatory'],
+          reason: 'Es la ventana de mayor magnetismo social, agilidad comunicativa y proyección hacia el exterior.'
+        },
+        {
+          id: 'plan',
+          label: 'Planificar el mes, lluvia de ideas y estrategia',
+          shortLabel: 'Planificar / Estrategia',
+          phases: ['follicular'],
+          reason: 'El repunte de dopamina y estrógenos (o el impulso de la Luna Creciente) potencia la creatividad divergente y la visión arquitectónica.'
+        },
+        {
+          id: 'study',
+          label: 'Estudiar, investigar o aprender algo nuevo',
+          shortLabel: 'Estudiar / Aprender',
+          phases: ['follicular'],
+          reason: 'Tu cerebro presenta su mayor neuroplasticidad y curiosidad, facilitando asimilar conceptos complejos sin fricción.'
+        },
+        {
+          id: 'hiit',
+          label: 'Entrenamiento intenso (HIIT, fuerza máxima)',
+          shortLabel: 'Entrenamiento intenso',
+          phases: ['ovulatory', 'follicular'],
+          reason: 'Dispones de mayor tolerancia al esfuerzo, fuerza explosiva y velocidad de recuperación muscular.'
+        },
+        {
+          id: 'admin',
+          label: 'Cerrar pendientes, contabilidad y organizar',
+          shortLabel: 'Cerrar pendientes / Orden',
+          phases: ['luteal'],
+          reason: 'La progesterona y la energía menguante favorecen la concentración sostenida, el ojo clínico para los detalles y el cierre de tareas.'
+        },
+        {
+          id: 'boundaries',
+          label: 'Tener conversaciones difíciles y poner límites',
+          shortLabel: 'Poner límites / Charlas difíciles',
+          phases: ['luteal', 'ovulatory'],
+          reason: 'En fase lútea cae el filtro de complacencia y ves con nitidez qué no funciona; en ovulatoria cuentas con máxima asertividad verbal.'
+        },
+        {
+          id: 'rest',
+          label: 'Descanso profundo, balance y revisión de metas',
+          shortLabel: 'Descanso / Balance',
+          phases: ['menstrual'],
+          reason: 'La pausa hormonal (o la quietud de Luna Nueva) favorece la introspección honesta y la recuperación integral.'
+        },
+        {
+          id: 'gentle_move',
+          label: 'Movimiento suave, yoga restaurativo o estiramientos',
+          shortLabel: 'Yoga suave / Estiramientos',
+          phases: ['menstrual', 'luteal'],
+          reason: 'Acompaña la necesidad del sistema nervioso de regular el cortisol y liberar tensión acumulada sin agotar tus reservas.'
+        }
+      ];
+
+      /* ========================================================================
+         2. MOTOR MATEMÁTICO Y ASTRONÓMICO BLINDADO (MEDIO DÍA LOCAL)
+         ======================================================================== */
+      function parseLocalNoon(ymdStr) {
+        if (!ymdStr || typeof ymdStr !== 'string') return toLocalNoon(new Date());
+        const parts = ymdStr.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return toLocalNoon(new Date());
+        return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+      }
+
+      function toLocalNoon(dateObj) {
+        return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 12, 0, 0, 0);
+      }
+
+      function formatYMD(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(dateObj, days) {
+        const d = toLocalNoon(dateObj);
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      function diffDaysLocal(targetDate, baseDate) {
+        const t = toLocalNoon(targetDate);
+        const b = toLocalNoon(baseDate);
+        return Math.round((t.getTime() - b.getTime()) / 86400000);
+      }
+
+      /**
+       * Cálculo lunar de alta precisión anclado a Luna Nueva J2000 (6 Ene 2000 18:14 UTC)
+       */
+      function getLunarData(dateObj) {
+        const noon = toLocalNoon(dateObj);
+        const elapsedDays = (noon.getTime() - REF_NEW_MOON_UTC) / 86400000;
+        const age = (((elapsedDays % SYNODIC_MONTH) + SYNODIC_MONTH) % SYNODIC_MONTH);
+        const norm = age / SYNODIC_MONTH; // [0, 1)
+        const theta = norm * 2 * Math.PI;
+        const illumination = Math.round(((1 - Math.cos(theta)) / 2) * 100);
+
+        // 8 octantes astronómicos centrados en Luna Nueva (0) y Luna Llena (4)
+        const octant = Math.floor(((norm + 0.0625) % 1) * 8);
+
+        const MOON_PHASES = [
+          { name: 'Luna Nueva', icon: '🌑', seasonKey: 'menstrual', archetypeKey: 'blanca' },
+          { name: 'Creciente Iluminante', icon: '🌒', seasonKey: 'follicular', archetypeKey: 'creciente' },
+          { name: 'Cuarto Creciente', icon: '🌓', seasonKey: 'follicular', archetypeKey: 'creciente' },
+          { name: 'Gibosa Creciente', icon: '🌔', seasonKey: 'follicular', archetypeKey: 'creciente' },
+          { name: 'Luna Llena', icon: '🌕', seasonKey: 'ovulatory', archetypeKey: 'roja' },
+          { name: 'Gibosa Menguante', icon: '🌖', seasonKey: 'luteal', archetypeKey: 'menguante' },
+          { name: 'Cuarto Menguante', icon: '🌗', seasonKey: 'luteal', archetypeKey: 'menguante' },
+          { name: 'Luna Balsámica', icon: '🌘', seasonKey: 'luteal', archetypeKey: 'menguante' }
+        ];
+
+        const phaseInfo = MOON_PHASES[octant];
+
+        return {
+          age: Number(age.toFixed(1)),
+          illumination,
+          octant,
+          name: phaseInfo.name,
+          icon: phaseInfo.icon,
+          seasonKey: phaseInfo.seasonKey,
+          archetypeKey: phaseInfo.archetypeKey
+        };
+      }
+
+      /**
+       * Calcula el estado completo (biológico, lunar y arquetípico) para cualquier fecha
+       */
+      function evaluateDate(targetDate, settings) {
+        const lunar = getLunarData(targetDate);
+
+        if (settings.mode === 'lunar_only') {
+          return {
+            mode: 'lunar_only',
+            lunar,
+            season: SEASONS[lunar.seasonKey],
+            dayInCycle: null,
+            cycleLen: null,
+            archetype: null
+          };
+        }
+
+        const lmpDate = parseLocalNoon(settings.lmpDate);
+        const cycleLen = Math.min(40, Math.max(21, Number(settings.cycleLength) || 28));
+        const totalDiff = diffDaysLocal(targetDate, lmpDate);
+
+        // Módulo euclidiano positivo para soportar cualquier fecha pasada o futura
+        const cycleIndex = Math.floor(totalDiff / cycleLen);
+        const dayInCycle = (((totalDiff % cycleLen) + cycleLen) % cycleLen) + 1;
+
+        // Día 1 de ESTE ciclo concreto para diagnosticar el Arquetipo Lunar del mes
+        const cycleStartDate = addDays(lmpDate, cycleIndex * cycleLen);
+        const day1Lunar = getLunarData(cycleStartDate);
+        const archetype = ARCHETYPES[day1Lunar.archetypeKey];
+
+        // Escalado dinámico de fases (21–40 días) sin huecos
+        const ovulationDay = Math.max(8, cycleLen - 14);
+        let seasonKey = 'luteal';
+        if (dayInCycle <= 5) {
+          seasonKey = 'menstrual';
+        } else if (dayInCycle <= ovulationDay - 2) {
+          seasonKey = 'follicular';
+        } else if (dayInCycle <= ovulationDay + 2) {
+          seasonKey = 'ovulatory';
+        } else {
+          seasonKey = 'luteal';
+        }
+
+        return {
+          mode: 'menstrual',
+          lunar,
+          season: SEASONS[seasonKey],
+          dayInCycle,
+          cycleLen,
+          archetype
+        };
+      }
+
+      /* ========================================================================
+         3. ESTADO Y PERSISTENCIA LIGERA (SOLO LOS 3 AJUSTES)
+         ======================================================================== */
+      const todayNoon = toLocalNoon(new Date());
+      const defaultLmpStr = formatYMD(addDays(todayNoon, -10));
+
+      let state = {
+        settings: {
+          mode: 'menstrual',
+          lmpDate: defaultLmpStr,
+          cycleLength: 28
+        },
+        viewYear: todayNoon.getFullYear(),
+        viewMonth: todayNoon.getMonth(),
+        selectedDateStr: formatYMD(todayNoon),
+        selectedActivityId: 'all'
+      };
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.mode === 'menstrual' || parsed.mode === 'lunar_only')) {
+            state.settings.mode = parsed.mode;
+          }
+          if (parsed && typeof parsed.lmpDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.lmpDate)) {
+            state.settings.lmpDate = parsed.lmpDate;
+          }
+          if (parsed && Number.isFinite(Number(parsed.cycleLength))) {
+            const len = Number(parsed.cycleLength);
+            if (len >= 21 && len <= 40) {
+              state.settings.cycleLength = len;
+            }
+          }
+        } catch (err) {
+          // Si localStorage está bloqueado, continúa con valores en memoria
+        }
+      }
+
+      function saveSettings() {
+        try {
+          // Persiste ÚNICAMENTE los 3 ajustes solicitados
+          const payload = {
+            mode: state.settings.mode,
+            lmpDate: state.settings.lmpDate,
+            cycleLength: state.settings.cycleLength
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignorar errores de cuota o modo privado
+        }
+      }
+
+      /* ========================================================================
+         4. RENDERIZADO DE LA INTERFAZ
+         ======================================================================== */
+      const dom = {
+        modeMenstrualBtn: document.getElementById('modeMenstrualBtn'),
+        modeLunarBtn: document.getElementById('modeLunarBtn'),
+        menstrualInputsGroup: document.getElementById('menstrualInputsGroup'),
+        lunarOnlyNote: document.getElementById('lunarOnlyNote'),
+        lmpDateInput: document.getElementById('lmpDateInput'),
+        cycleLengthInput: document.getElementById('cycleLengthInput'),
+        todayBtn: document.getElementById('todayBtn'),
+
+        activitySelect: document.getElementById('activitySelect'),
+        activityPills: document.getElementById('activityPills'),
+        plannerResultBox: document.getElementById('plannerResultBox'),
+        plannerReasonText: document.getElementById('plannerReasonText'),
+        upcomingDatesContainer: document.getElementById('upcomingDatesContainer'),
+
+        calendarEyebrow: document.getElementById('calendarEyebrow'),
+        calendarHeading: document.getElementById('calendarHeading'),
+        prevMonthBtn: document.getElementById('prevMonthBtn'),
+        nextMonthBtn: document.getElementById('nextMonthBtn'),
+        monthYearLabel: document.getElementById('monthYearLabel'),
+        idealLegendItem: document.getElementById('idealLegendItem'),
+        calendarDaysGrid: document.getElementById('calendarDaysGrid'),
+
+        inspectorDateTitle: document.getElementById('inspectorDateTitle'),
+        inspectorBadgesRow: document.getElementById('inspectorBadgesRow'),
+        archetypeBox: document.getElementById('archetypeBox'),
+        inspectorSummary: document.getElementById('inspectorSummary'),
+        inspectorIdealList: document.getElementById('inspectorIdealList'),
+        inspectorMovement: document.getElementById('inspectorMovement'),
+        inspectorAvoid: document.getElementById('inspectorAvoid'),
+        inspectorCoachRole: document.getElementById('inspectorCoachRole'),
+        inspectorQuestionsList: document.getElementById('inspectorQuestionsList')
+      };
+
+      function renderConfigBar() {
+        const isMenstrual = state.settings.mode === 'menstrual';
+        dom.modeMenstrualBtn.classList.toggle('active', isMenstrual);
+        dom.modeMenstrualBtn.setAttribute('aria-checked', String(isMenstrual));
+
+        dom.modeLunarBtn.classList.toggle('active', !isMenstrual);
+        dom.modeLunarBtn.setAttribute('aria-checked', String(!isMenstrual));
+
+        dom.menstrualInputsGroup.classList.toggle('hidden', !isMenstrual);
+        dom.lunarOnlyNote.classList.toggle('visible', !isMenstrual);
+
+        dom.lmpDateInput.value = state.settings.lmpDate;
+        dom.cycleLengthInput.value = state.settings.cycleLength;
+      }
+
+      function renderActivityFinder() {
+        // Poblar select si está vacío
+        if (dom.activitySelect.options.length === 0) {
+          ACTIVITIES.forEach(act => {
+            const opt = document.createElement('option');
+            opt.value = act.id;
+            opt.textContent = act.label;
+            dom.activitySelect.appendChild(opt);
+          });
+        }
+        dom.activitySelect.value = state.selectedActivityId;
+
+        // Renderizar píldoras rápidas
+        dom.activityPills.innerHTML = ACTIVITIES.map(act => {
+          const active = act.id === state.selectedActivityId ? 'active' : '';
+          return `<button type="button" class="activity-pill ${active}" data-act-id="${act.id}">${act.shortLabel}</button>`;
+        }).join('');
+
+        dom.activityPills.querySelectorAll('.activity-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedActivityId = btn.dataset.actId;
+            renderActivityFinder();
+            renderCalendar();
+          });
+        });
+
+        const currentActivity = ACTIVITIES.find(a => a.id === state.selectedActivityId) || ACTIVITIES[0];
+        const isFiltered = currentActivity.id !== 'all';
+
+        dom.idealLegendItem.style.display = isFiltered ? 'inline-flex' : 'none';
+
+        if (!isFiltered) {
+          dom.plannerResultBox.style.display = 'none';
+          return;
+        }
+
+        // Buscar las próximas 3 fechas óptimas desde hoy hacia adelante (en un rango de 45 días)
+        const upcomingDates = [];
+        for (let offset = 0; offset < 45 && upcomingDates.length < 3; offset++) {
+          const candidate = addDays(todayNoon, offset);
+          const evalData = evaluateDate(candidate, state.settings);
+          if (currentActivity.phases.includes(evalData.season.key)) {
+            upcomingDates.push({
+              date: candidate,
+              ymd: formatYMD(candidate),
+              isToday: offset === 0,
+              evalData
+            });
+          }
+        }
+
+        dom.plannerReasonText.innerHTML = `<strong>Por qué funciona:</strong> ${currentActivity.reason}`;
+
+        const chipsHtml = upcomingDates.map(item => {
+          const labelDate = item.isToday
+            ? 'Hoy (' + item.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ')'
+            : item.date.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+          return `<button type="button" class="upcoming-chip" data-jump-ymd="${item.ymd}" title="Ver este día en el calendario">
+            ★ ${labelDate}
+          </button>`;
+        }).join('');
+
+        dom.upcomingDatesContainer.innerHTML = `
+          <span class="field-label" style="margin-right:2px;">Próximas 3 fechas óptimas:</span>
+          ${chipsHtml}
+        `;
+
+        dom.upcomingDatesContainer.querySelectorAll('.upcoming-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const targetYmd = chip.dataset.jumpYmd;
+            const targetDate = parseLocalNoon(targetYmd);
+            state.selectedDateStr = targetYmd;
+            state.viewYear = targetDate.getFullYear();
+            state.viewMonth = targetDate.getMonth();
+            renderCalendar();
+            renderInspector();
+          });
+        });
+
+        dom.plannerResultBox.style.display = 'flex';
+      }
+
+      function renderCalendar() {
+        const isMenstrual = state.settings.mode === 'menstrual';
+        dom.calendarEyebrow.textContent = isMenstrual ? 'Sincronización Biológica & Lunar' : 'Sincronización Circalunar';
+        dom.calendarHeading.textContent = isMenstrual ? 'Calendario Dual' : 'Calendario Lunar Estacional';
+
+        const firstOfMonth = new Date(state.viewYear, state.viewMonth, 1, 12, 0, 0);
+        dom.monthYearLabel.textContent = firstOfMonth.toLocaleDateString('es-ES', {
+          month: 'long',
+          year: 'numeric'
+        });
+
+        // Lunes = 0 ... Domingo = 6
+        const startOffset = (firstOfMonth.getDay() + 6) % 7;
+        const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+        const activeActivity = ACTIVITIES.find(a => a.id === state.selectedActivityId) || ACTIVITIES[0];
+        const hasActivityFilter = activeActivity.id !== 'all';
+        const todayYmd = formatYMD(todayNoon);
+
+        let html = '';
+
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="day-cell empty" aria-hidden="true"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(state.viewYear, state.viewMonth, day, 12, 0, 0);
+          const cellYmd = formatYMD(cellDate);
+          const info = evaluateDate(cellDate, state.settings);
+
+          const isToday = cellYmd === todayYmd;
+          const isSelected = cellYmd === state.selectedDateStr;
+          const isIdeal = hasActivityFilter && activeActivity.phases.includes(info.season.key);
+
+          const classes = [
+            'day-cell',
+            info.season.cssClass,
+            isToday ? 'is-today' : '',
+            isSelected ? 'selected' : '',
+            isIdeal ? 'ideal-match' : ''
+          ].filter(Boolean).join(' ');
+
+          const primaryBadge = isMenstrual
+            ? `Día ${info.dayInCycle}`
+            : `${info.lunar.illumination}% luz`;
+
+          const idealTag = isIdeal ? `<span class="cell-ideal-tag">★ Ideal</span>` : '';
+
+          html += `
+            <button type="button" class="${classes}" data-ymd="${cellYmd}" aria-label="${day} de ${dom.monthYearLabel.textContent}, ${info.season.seasonLabel}">
+              <div class="cell-top">
+                <span class="cell-num">${day}</span>
+                <span class="cell-moon" title="${info.lunar.name}">${info.lunar.icon}</span>
+              </div>
+              <div class="cell-bottom">
+                ${idealTag}
+                <span class="cell-badge">${primaryBadge}</span>
+              </div>
+            </button>
+          `;
+        }
+
+        dom.calendarDaysGrid.innerHTML = html;
+
+        dom.calendarDaysGrid.querySelectorAll('.day-cell[data-ymd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDateStr = btn.dataset.ymd;
+            renderCalendar();
+            renderInspector();
+          });
+        });
+      }
+
+      function renderInspector() {
+        const selectedDate = parseLocalNoon(state.selectedDateStr);
+        const info = evaluateDate(selectedDate, state.settings);
+        const isMenstrual = info.mode === 'menstrual';
+
+        dom.inspectorDateTitle.textContent = selectedDate.toLocaleDateString('es-ES', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        // Badges principales
+        const primaryPillText = isMenstrual
+          ? `Día ${info.dayInCycle} · ${info.season.seasonLabel} (${info.season.menstrualName})`
+          : `${info.season.lunarSeasonName} · ${info.season.seasonLabel}`;
+
+        let badgesHtml = `<span class="pill-tag ${info.season.cssClass}">${primaryPillText}</span>`;
+        badgesHtml += `<span class="pill-tag moon-tag">${info.lunar.icon} ${info.lunar.name} · ${info.lunar.illumination}% iluminación</span>`;
+
+        if (isMenstrual && info.archetype) {
+          badgesHtml += `<span class="pill-tag archetype-tag">${info.archetype.name}</span>`;
+        }
+        dom.inspectorBadgesRow.innerHTML = badgesHtml;
+
+        // Caja de Arquetipo (en Modo Menstrual + Luna)
+        if (isMenstrual && info.archetype) {
+          dom.archetypeBox.style.display = 'block';
+          dom.archetypeBox.innerHTML = `
+            <strong>Arquetipo del ciclo actual: ${info.archetype.name}</strong>
+            <span>${info.archetype.summary}</span>
+          `;
+        } else {
+          dom.archetypeBox.style.display = 'none';
+        }
+
+        // Resumen fisiológico / cronobiológico
+        dom.inspectorSummary.textContent = isMenstrual
+          ? info.season.menstrualSummary
+          : info.season.lunarSummary;
+
+        // Lista de actividades ideales
+        dom.inspectorIdealList.innerHTML = info.season.idealActivities
+          .map(item => `<li>${item}</li>`)
+          .join('');
+
+        // Movimiento físico y Qué evitar
+        dom.inspectorMovement.textContent = info.season.movement;
+        dom.inspectorAvoid.textContent = info.season.avoid;
+
+        // Autocoaching estratégico
+        dom.inspectorCoachRole.textContent = `Rol: ${info.season.coachRole}`;
+        dom.inspectorQuestionsList.innerHTML = info.season.questions
+          .map(q => `<li>${q}</li>`)
+          .join('');
+      }
+
+      function renderAll() {
+        renderConfigBar();
+        renderActivityFinder();
+        renderCalendar();
+        renderInspector();
+      }
+
+      /* ========================================================================
+         5. EVENTOS DE INTERACCIÓN
+         ======================================================================== */
+      function bindEvents() {
+        dom.modeMenstrualBtn.addEventListener('click', () => {
+          if (state.settings.mode === 'menstrual') return;
+          state.settings.mode = 'menstrual';
+          saveSettings();
+          renderAll();
+        });
+
+        dom.modeLunarBtn.addEventListener('click', () => {
+          if (state.settings.mode === 'lunar_only') return;
+          state.settings.mode = 'lunar_only';
+          saveSettings();
+          renderAll();
+        });
+
+        dom.lmpDateInput.addEventListener('change', (e) => {
+          const val = e.target.value;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+            state.settings.lmpDate = val;
+            saveSettings();
+            renderActivityFinder();
+            renderCalendar();
+            renderInspector();
+          }
+        });
+
+        dom.cycleLengthInput.addEventListener('change', (e) => {
+          let val = parseInt(e.target.value, 10);
+          if (isNaN(val)) val = 28;
+          val = Math.min(40, Math.max(21, val));
+          e.target.value = val;
+          state.settings.cycleLength = val;
+          saveSettings();
+          renderActivityFinder();
+          renderCalendar();
+          renderInspector();
+        });
+
+        dom.todayBtn.addEventListener('click', () => {
+          const now = toLocalNoon(new Date());
+          state.viewYear = now.getFullYear();
+          state.viewMonth = now.getMonth();
+          state.selectedDateStr = formatYMD(now);
+          renderCalendar();
+          renderInspector();
+        });
+
+        dom.activitySelect.addEventListener('change', (e) => {
+          state.selectedActivityId = e.target.value;
+          renderActivityFinder();
+          renderCalendar();
+        });
+
+        dom.prevMonthBtn.addEventListener('click', () => {
+          if (state.viewMonth === 0) {
+            state.viewMonth = 11;
+            state.viewYear -= 1;
+          } else {
+            state.viewMonth -= 1;
+          }
+          renderCalendar();
+        });
+
+        dom.nextMonthBtn.addEventListener('click', () => {
+          if (state.viewMonth === 11) {
+            state.viewMonth = 0;
+            state.viewYear += 1;
+          } else {
+            state.viewMonth += 1;
+          }
+          renderCalendar();
+        });
+      }
+
+      /* ========================================================================
+         6. INICIALIZACIÓN SEGURA
+         ======================================================================== */
+      window.addEventListener('DOMContentLoaded', () => {
+        loadSettings();
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
